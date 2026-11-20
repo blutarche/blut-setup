@@ -301,7 +301,8 @@
   "claudeCode.preferredLocation": "sidebar",
   "claudeCode.selectedModel": "opus",
   "window.autoDetectColorScheme": false,
-  "workbench.agentsWindowButton.enabled": false
+  "workbench.agentsWindowButton.enabled": false,
+  "cursor.composer.showEmptyStateTips": false
   //#endregion
 
   //#region [Misc & New Settings - Append Below]
