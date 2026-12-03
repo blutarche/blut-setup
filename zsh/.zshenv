@@ -48,6 +48,12 @@ if [[ -n "${MEMPALACE_ATRIUM_TOKEN:-}" && -z "${MEMPALACE_MCP_TOKEN:-}" ]]; then
   export MEMPALACE_MCP_TOKEN="$MEMPALACE_ATRIUM_TOKEN"
 fi
 
+# Rex only puts its CLI on PATH inside Rex terminals; agents elsewhere need it too.
+# Appended, so a Rex terminal's own REX_BIN_DIR (prepended by Rex) still wins.
+_rex_bin="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+[[ -x "$_rex_bin/rex" ]] && path+=("$_rex_bin")
+unset _rex_bin
+
 # Keep inherited PATH entries unique for every zsh invocation.
 typeset -U path
 # <<< mempalace-mcp-env <<<
