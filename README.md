@@ -6,7 +6,7 @@ Dotfiles and Zsh: **macOS** uses `zsh/` (original layout). **Fedora** uses top-l
 
 | Platform | Guide |
 |----------|--------|
-| macOS | [docs/SETUP-macOS.md](./docs/SETUP-macOS.md) — Ghostty, Yabai, Homebrew |
+| macOS | [docs/SETUP-macOS.md](./docs/SETUP-macOS.md) — Rex (primary), Ghostty (fallback), Yabai, Homebrew |
 | Linux (Fedora KDE) | [docs/SETUP-Linux.md](./docs/SETUP-Linux.md) — Konsole, `dnf`, no Ghostty/Yabai |
 
 ## Structure
@@ -19,6 +19,9 @@ blut-setup/
 │   └── PALETTE.md       # canonical terminal palette reference
 ├── ghostty/
 │   └── config
+├── rex/
+│   ├── init.lua         # keybinds (theme/font are app settings)
+│   └── blutarche-mocha  # Ghostty-format theme to import into Rex
 ├── zsh/                 # macOS only — unchanged paths
 │   ├── .zshrc
 │   ├── .zshenv          # sourced by every zsh; mise shims fallback for non-interactive shells
@@ -54,5 +57,5 @@ blut-setup/
 
 - **Zsh**: Antidote, Starship, Zoxide, fzf, optional: Atuin, Mise, Navi, TheFuck
 - **Extras**: fd (or `fdfind` on Fedora), fastfetch, eza, bat, ripgrep, lazygit
-- **macOS only**: yabai (`~/.yabairc`), Ghostty config under `~/Library/Application Support/...`
+- **macOS only**: yabai (`~/.yabairc`), Rex (`~/.config/rex/init.lua`), Ghostty (fallback) config under `~/Library/Application Support/...`
 - **Linux (this repo’s doc)**: Konsole — shell config only; terminal theme/profile is local to KDE

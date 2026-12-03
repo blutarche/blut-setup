@@ -4,7 +4,7 @@ Dotfiles and config for macOS. Managed via symlinks into this repo. Use Zsh as y
 
 ## Structure (this repo)
 
-See the [README](../README.md#structure) for the layout. macOS uses **Ghostty** and **Yabai** paths below.
+See the [README](../README.md#structure) for the layout. macOS uses **Rex** (primary terminal), **Ghostty** (fallback) and **Yabai** paths below.
 
 ## Prerequisites
 
@@ -50,7 +50,11 @@ brew update
 brew install antidote starship zoxide fzf atuin mise navi thefuck fd fastfetch eza bat ripgrep lazygit
 ```
 
-### 4) Symlinks
+### 4) Install Rex
+
+Download the DMG from <https://www.superlogical.com/rex/download> and drag `Rex.app` to `/Applications`. Needs macOS 15+. There is no Homebrew cask; brew's `rex` formula is an unrelated Perl deploy tool.
+
+### 5) Symlinks
 
 ```bash
 cd /path/to/blut-setup
@@ -66,11 +70,24 @@ mise trust "$(pwd)/mise/config.toml"   # mise resolves the symlink to its real p
 
 ln -sf "$(pwd)/yabai/.yabairc" ~/.yabairc
 
+mkdir -p ~/.config/rex
+ln -sf "$(pwd)/rex/init.lua" ~/.config/rex/init.lua   # the file, not the dir: Rex writes its own files into ~/.config/rex
+
+# Ghostty (fallback terminal)
 mkdir -p "$HOME/Library/Application Support/com.mitchellh.ghostty"
 ln -sf "$(pwd)/ghostty/config" "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
 ```
 
-### 5) Restart the shell
+### 6) Rex app settings (one-time, in the app)
+
+Theme and font are app settings, not `init.lua`.
+
+- Settings > Themes > Import Theme: choose `rex/blutarche-mocha`, then pick it as the Dark theme.
+- Settings > Terminal > Typography: font `Monaspace Argon NF`, size 12 (Ghostty uses Neon NF 13).
+
+Then run `rex config reload` (or cmd+shift+r in Rex).
+
+### 7) Restart the shell
 
 ```bash
 exec zsh -l
@@ -85,19 +102,21 @@ exec zsh -l
 | `~/.config/zsh` | `blut-setup/zsh/config` |
 | `~/.config/mise/config.toml` | `blut-setup/mise/config.toml` |
 | `~/.yabairc` | `blut-setup/yabai/.yabairc` |
-| `~/Library/Application Support/com.mitchellh.ghostty/config` | `blut-setup/ghostty/config` |
+| `~/.config/rex/init.lua` | `blut-setup/rex/init.lua` |
+| `~/Library/Application Support/com.mitchellh.ghostty/config` | `blut-setup/ghostty/config` (fallback) |
 | `~/Library/Application Support/Cursor/User/settings.json` | `blut-setup/vscode/settings.json` (optional) |
 
 ## Verify
 
 ```bash
 echo "=== Symlinks ===" && \
-for link in ~/.zshrc ~/.zshenv ~/.config/zsh ~/.config/mise/config.toml ~/.yabairc; do
+for link in ~/.zshrc ~/.zshenv ~/.config/zsh ~/.config/mise/config.toml ~/.yabairc ~/.config/rex/init.lua; do
   [[ -L "$link" ]] && echo "✓ $link -> $(readlink "$link")" || echo "✗ $link (not a symlink)"
 done && \
 [[ -L "$HOME/Library/Application Support/com.mitchellh.ghostty/config" ]] && \
   echo "✓ Ghostty config -> $(readlink "$HOME/Library/Application Support/com.mitchellh.ghostty/config")" || \
   echo "✗ Ghostty config (not a symlink)" && \
+{ command -v rex >/dev/null && rex config check || true; } && \
 [[ -L "$HOME/Library/Application Support/Cursor/User/settings.json" ]] && \
   echo "✓ Cursor settings -> $(readlink "$HOME/Library/Application Support/Cursor/User/settings.json")" || \
   echo "✗ Cursor settings (not a symlink — edits in blut-setup won't apply)"
