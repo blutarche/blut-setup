@@ -6,6 +6,7 @@ sudo yabai --load-sa
 yabai -m config layout float
 
 yabai -m rule --add app="^Ghostty$" manage=off sticky=on grid=50:50:1:1:48:48
+yabai -m rule --add app="^Rex$" manage=off sticky=on grid=50:50:1:1:48:48
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Raycast$" manage=off
 yabai -m rule --add app="^Finder$" manage=off
