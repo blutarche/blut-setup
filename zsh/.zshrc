@@ -127,3 +127,6 @@ _cached_init_flush
 
 # Tool initializers can append paths after exports.zsh; remove duplicates once.
 path=($path)
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
